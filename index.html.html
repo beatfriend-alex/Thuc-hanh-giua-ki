@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🌊 ỨNG DỤNG HỌC TIẾNG ANH ONLINE 🌊</title>
+  <style>
+    body { margin:0; font-family:"Segoe UI",sans-serif; background-color:#f8fbff; color:#003366; }
+    header { background:linear-gradient(90deg,#007BFF,#00BFFF); color:white; text-align:center; padding:20px; font-size:26px; letter-spacing:1px; font-weight:bold; }
+    .container { display:flex; min-height:100vh; }
+    nav { width:25%; background-color:#E6F2FF; border-right:2px solid #007BFF; padding:20px; }
+    nav h3 { text-align:center; color:#0055A4; border-bottom:2px solid #007BFF; padding-bottom:10px; margin-bottom:20px; }
+    nav ul { list-style:none; padding:0; }
+    nav li { margin:12px 0; padding:10px; background-color:#cce5ff; border-radius:6px; cursor:pointer; transition:0.3s; text-align:center; color:#003366; font-weight:600; }
+    nav li:hover { background-color:#007BFF; color:white; }
+    main { flex-grow:1; padding:30px; background-color:#F8FBFF; }
+    main h2 { color:#0055A4; border-bottom:3px solid #007BFF; display:inline-block; padding-bottom:5px; }
+    .word-card { background-color:#E6F0FF; border-left:5px solid #007BFF; border-radius:8px; padding:15px 20px; margin:15px 0; box-shadow:0 2px 4px rgba(0,0,100,0.1); }
+    .word { font-size:22px; font-weight:bold; color:#003366; }
+    .synonyms,.grammar,.meaning { margin-top:8px; font-size:16px; }
+    .synonyms span,.grammar span,.meaning span { color:#0055A4; font-weight:600; }
+    .search-box { margin-top:20px; }
+    input[type="text"] { width:300px; padding:8px; margin-bottom:20px; border:1px solid #007BFF; border-radius:6px; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; }
+    th,td { border:1px solid #ccc; padding:10px; text-align:left; }
+    th { background-color:#f2f2f2; }
+    .ten-thi { font-size:20px; font-weight:bold; margin-top:30px; color:#0055A4; }
+    footer { background-color:#007BFF; color:white; text-align:center; padding:10px; font-size:14px; }
+    @media (max-width:800px){
+      .container{flex-direction:column}
+      nav{width:100%}
+    }
+  </style>
+</head>
+<body>
+
+  <header>🌊 ỨNG DỤNG HỌC TIẾNG ANH ONLINE 🌊</header>
+
+  <div class="container">
+    <nav>
+      <h3>📚 Chủ đề</h3>
+      <ul>
+        <li onclick="showTopic('animals')"> 🐾 Từ vựng: Động vật</li>
+        <li onclick="showTopic('food')"> 🍎 Từ vựng: Thức ăn</li>
+        <li onclick="showTopic('jobs')"> 👩‍💼 Từ vựng: Nghề nghiệp</li>
+        <li onclick="showTenses()"> 🕒 12 Thì Tiếng Anh</li>
+      </ul>
+    </nav>
+
+    <main id="content">
+      <h2>Chào mừng bạn đến với ứng dụng học tiếng Anh!</h2>
+      <p>Chọn một chủ đề ở thanh bên trái để bắt đầu học nhé 🌟</p>
+    </main>
+  </div>
+
+  <footer>© 2025 - Ứng dụng học tiếng Anh trực tuyến | Thiết kế bởi bạn học chăm chỉ 🌟</footer>
+
+  <script>
+    /* ===== DỮ LIỆU TỪ VỰNG ===== */
+    const topics = {
+      animals: [
+        { word: "butterfly", synonyms: ["moth", "lepidoptera"], grammar: "Danh từ (noun)", meaning: "Con bươm bướm" },
+        { word: "penguin", synonyms: ["flightless", "aptenodytes"], grammar: "Danh từ (noun)", meaning: "Con chim cánh cụt" },
+        { word: "panda", synonyms: ["bear cat", "bamboo bear"], grammar: "Danh từ (noun)", meaning: "Con gấu trúc" },
+        { word: "lion", synonyms: ["bigcat"], grammar: "Danh từ (noun)", meaning: "Con sư tử" },
+        { word: "wolf", synonyms: ["canine", "lupine"], grammar: "Danh từ (noun)", meaning: "Con sói" },
+        { word: "frog", synonyms: ["toad", "amphibian"], grammar: "Danh từ (noun)", meaning: "Con ếch" },
+        { word: "snake", synonyms: ["serpent", "viper"], grammar: "Danh từ (noun)", meaning: "Con rắn" },
+        { word: "horse", synonyms: ["pony","mare"], grammar: "Danh từ (noun)", meaning: "Con ngựa" },
+        { word: "sheep", synonyms: ["lamb", "ewe"], grammar: "Danh từ (noun)", meaning: "Con cừu" },
+        { word: "chicken", synonyms: ["hen", "chick"], grammar: "Danh từ (noun)", meaning: "Con gà" },
+        { word: "pig", synonyms: ["hog", "piglet"], grammar: "Danh từ (noun)", meaning: "Con heo" },
+        { word: "cow", synonyms: ["bull", "calf"], grammar: "Danh từ (noun)", meaning: "Con bò" },
+        { word: "mouse", synonyms: ["rodent", "field mouse"], grammar: "Danh từ (noun)", meaning: "Con chuột" },
+        { word: "Cat", synonyms: ["Kitten", "Feline"], grammar: "Danh từ (noun)", meaning: "Con mèo" },
+        { word: "Dog", synonyms: ["Puppy", "Canine"], grammar: "Danh từ (noun)", meaning: "Con chó" },
+        { word: "Bird", synonyms: ["Avian"], grammar: "Danh từ (noun)", meaning: "Con chim" },
+        { word: "Elephant", synonyms: ["Mammoth"], grammar: "Danh từ (noun)", meaning: "Con voi" },
+        { word: "Tiger", synonyms: ["Big cat"], grammar: "Danh từ (noun)", meaning: "Con hổ" },
+        { word: "Fish", synonyms: ["Aquatic animal"], grammar: "Danh từ (noun)", meaning: "Con cá" }
+      ],
+      food: [
+        { word: "ice cream", synonyms: ["gelato", "frozen dessert"], grammar: "Danh từ (noun)", meaning: "kem" },
+        { word: "soup", synonyms: ["broth", "stew"], grammar: "Danh từ (noun)", meaning: "canh, súp" },
+        { word: "cake", synonyms: ["pastry", "cupcake"], grammar: "Danh từ (noun)", meaning: "bánh ngọt" },
+        { word: "pasta", synonyms: ["noodles", "spaghetti"], grammar: "Danh từ (noun)", meaning: "mì ý" },
+        { word: "french fries", synonyms: ["fries", "chips"], grammar: "Danh từ (noun)", meaning: "khoai tây chiên" },
+        { word: "pizza", synonyms: ["slice", "pie"], grammar: "Danh từ (noun)", meaning: "bánh pizza" },
+        { word: "banana", synonyms: ["plantain"], grammar: "Danh từ (noun)", meaning: "Chuối" },
+        { word: "pork", synonyms: ["ham", "bacon"], grammar: "Danh từ (noun)", meaning: "thịt xông khói" },
+        { word: "beef", synonyms: ["steak", "roast beef"], grammar: "Danh từ (noun)", meaning: "thịt bò" },
+        { word: "Apple", synonyms: ["Fruit"], grammar: "Danh từ (noun)", meaning: "Quả táo" },
+        { word: "Rice", synonyms: ["Grain"], grammar: "Danh từ (noun)", meaning: "Cơm, gạo" },
+        { word: "Milk", synonyms: ["Dairy"], grammar: "Danh từ (noun)", meaning: "Sữa" },
+        { word: "Bread", synonyms: ["Loaf"], grammar: "Danh từ (noun)", meaning: "Bánh mì" },
+        { word: "Egg", synonyms: ["Hen egg"], grammar: "Danh từ (noun)", meaning: "Trứng" },
+        { word: "Vegetable", synonyms: ["Greens"], grammar: "Danh từ (noun)", meaning: "Rau củ" }
+      ],
+      jobs: [
+        { word: "photographer", synonyms: ["cameraman", "photojournalist"], grammar: "Danh từ (noun)", meaning: "phóng viên ảnh" },
+        { word: "pilot", synonyms: ["captain", "aviator"], grammar: "Danh từ (noun)", meaning: "phi công" },
+        { word: "mechanic", synonyms: ["engineer", "repairman"], grammar: "Danh từ (noun)", meaning: "thợ máy" },
+        { word: "accountant", synonyms: ["bookkeeper"], grammar: "Danh từ (noun)", meaning: "kế toán" },
+        { word: "businessman", synonyms: ["trader", "executive"], grammar: "Danh từ (noun)", meaning: "doanh nhân" },
+        { word: "chef", synonyms: ["cook", "culinary artist"], grammar: "Danh từ (noun)", meaning: "cảnh sát" },
+        { word: "programmer", synonyms: ["developer", "coder"], grammar: "Danh từ (noun)", meaning: "lập trình viên" },
+        { word: "firefighter", synonyms: ["fireman", "rescue worker"], grammar: "Danh từ (noun)", meaning: "lính cứu hỏa" },
+        { word: "police", synonyms: ["cop", "detective"], grammar: "Danh từ (noun)", meaning: "cảnh sát" },
+        { word: "scientist", synonyms: ["researcher", "inventor"], grammar: "Danh từ (noun)", meaning: "nhà khoa học" },
+        { word: "Teacher", synonyms: ["Educator", "Instructor"], grammar: "Danh từ (noun)", meaning: "Giáo viên" },
+        { word: "Doctor", synonyms: ["Physician", "Medic"], grammar: "Danh từ (noun)", meaning: "Bác sĩ" },
+        { word: "Engineer", synonyms: ["Technician"], grammar: "Danh từ (noun)", meaning: "Kỹ sư" },
+        { word: "Farmer", synonyms: ["Cultivator"], grammar: "Danh từ (noun)", meaning: "Nông dân" },
+        { word: "Police Officer", synonyms: ["Cop"], grammar: "Danh từ (noun)", meaning: "Cảnh sát" },
+        { word: "Chef", synonyms: ["Cook"], grammar: "Danh từ (noun)", meaning: "Đầu bếp" }
+      ]
+    };
+
+    /* ===== HIỂN THỊ TỪ VỰNG THEO CHỦ ĐỀ ===== */
+    function showTopic(topicKey) {
+      const content = document.getElementById("content");
+      const topic = topics[topicKey];
+      content.innerHTML = `<h2>TỪ VỰNG CHỦ ĐỀ: ${topicKey.toUpperCase()}</h2>`;
+
+      topic.forEach(item => {
+        content.innerHTML += `
+          <div class="word-card">
+            <div class="word">${item.word}</div>
+            <div class="synonyms"><strong>Từ đồng nghĩa:</strong> <span>${item.synonyms.join(', ')}</span></div>
+            <div class="grammar"><strong>Ngữ pháp:</strong> <span>${item.grammar}</span></div>
+            <div class="meaning"><strong>Dịch nghĩa:</strong> <span>${item.meaning}</span></div>
+          </div>
+        `;
+      });
+    }
+
+    /* ===== TRA CỨU 12 THÌ ===== */
+    function showTenses() {
+      const content = document.getElementById("content");
+      content.innerHTML = `
+        <h2>TRA CỨU 12 THÌ TRONG TIẾNG ANH</h2>
+        <div class="search-box">
+          <input type="text" id="search" placeholder="Nhập tên thì cần tra...">
+        </div>
+        <div id="result"></div>
+      `;
+
+      const data = [
+        {
+          name: "Present Simple",
+          description: "Diễn tả thói quen hoặc hoạt động thường nhật.",
+          recognition: "Trạng từ: always, usually, often, sometimes...",
+          formula: { affirmative: "S + V(s/es)", negative: "S + do/does + not + V", question: "Do/Does + S + V?" }
+        },
+        {
+          name: "Present Continuous",
+          description: "Diễn tả hành động đang xảy ra tại thời điểm nói.",
+          recognition: "Trạng từ: now, at the moment...",
+          formula: { affirmative: "S + am/is/are + V-ing", negative: "S + am/is/are + not + V-ing", question: "Am/Is/Are + S + V-ing?" }
+        },
+        {
+          name: "Present Perfect",
+          description: "Diễn tả hành động đã xảy ra và có liên quan đến hiện tại.",
+          recognition: "Trạng từ: already, yet, just, ever, never...",
+          formula: { affirmative: "S + have/has + V3", negative: "S + have/has + not + V3", question: "Have/Has + S + V3?" }
+        },
+        {
+          name: "Present Perfect Continuous",
+          description: "Diễn tả hành động bắt đầu trong quá khứ và vẫn tiếp diễn.",
+          recognition: "Trạng từ: since, for...",
+          formula: { affirmative: "S + have/has been + V-ing", negative: "S + have/has not been + V-ing", question: "Have/Has + S + been + V-ing?" }
+        },
+        {
+          name: "Past Simple",
+          description: "Diễn tả hành động đã xảy ra và kết thúc trong quá khứ.",
+          recognition: "Trạng từ: yesterday, last week, ago...",
+          formula: { affirmative: "S + V2", negative: "S + did + not + V", question: "Did + S + V?" }
+        },
+        {
+          name: "Past Continuous",
+          description: "Diễn tả hành động đang xảy ra tại một thời điểm trong quá khứ.",
+          recognition: "Trạng từ: while, when...",
+          formula: { affirmative: "S + was/were + V-ing", negative: "S + was/were + not + V-ing", question: "Was/Were + S + V-ing?" }
+        },
+        {
+          name: "Past Perfect",
+          description: "Diễn tả hành động đã xảy ra trước một hành động khác trong quá khứ.",
+          recognition: "Trạng từ: before, after, by the time...",
+          formula: { affirmative: "S + had + V3", negative: "S + had + not + V3", question: "Had + S + V3?" }
+        },
+        {
+          name: "Past Perfect Continuous",
+          description: "Diễn tả hành động đã xảy ra và kéo dài trước một thời điểm trong quá khứ.",
+          recognition: "Trạng từ: since, for...",
+          formula: { affirmative: "S + had been + V-ing", negative: "S + had not been + V-ing", question: "Had + S + been + V-ing?" }
+        },
+        {
+          name: "Future Simple",
+          description: "Diễn tả hành động sẽ xảy ra trong tương lai.",
+          recognition: "Trạng từ: tomorrow, next week...",
+          formula: { affirmative: "S + will + V", negative: "S + will not + V", question: "Will + S + V?" }
+        },
+        {
+          name: "Future Continuous",
+          description: "Diễn tả hành động sẽ đang xảy ra tại một thời điểm trong tương lai.",
+          recognition: "Trạng từ: at this time tomorrow...",
+          formula: { affirmative: "S + will be + V-ing", negative: "S + will not be + V-ing", question: "Will + S + be + V-ing?" }
+        },
+        {
+          name: "Future Perfect",
+          description: "Diễn tả hành động sẽ hoàn thành trước một thời điểm trong tương lai.",
+          recognition: "Trạng từ: by, before, by the time, by the end of, ...",
+          formula: { affirmative: "S + will have + V3", negative: "S + will not have + V3", question: "Will + S + have + V3?" }
+        },
+        {
+          name: "Future Perfect Continuous",
+          description: "Diễn tả hành động sẽ đang diễn ra và kéo dài đến một thời điểm trong tương lai.",
+          recognition: "Trạng từ: for, since, by next,...",
+          formula: { affirmative: "S + will have been + V-ing", negative: "S + will not have been + V-ing", question: "Will + S + have been + V-ing?" }
+        }
+      ];
+
+      const searchInput = document.getElementById("search");
+      const resultDiv = document.getElementById("result");
+
+      searchInput.addEventListener("input", function() {
+        const keyword = this.value.toLowerCase().trim();
+        resultDiv.innerHTML = "";
+
+        if (keyword === "") {
+          resultDiv.innerHTML = "<p>Nhập tên thì (ví dụ: Present Simple) để tra cứu.</p>";
+          return;
+        }
+
+        const filtered = data.filter(item => item.name.toLowerCase().includes(keyword));
+
+        filtered.forEach(item => {
+          const html = `
+            <div class="ten-thi">${item.name}</div>
+            <table>
+              <tr><th>Diễn tả</th><td>${item.description}</td></tr>
+              <tr><th>Nhận diện</th><td>${item.recognition}</td></tr>
+              <tr><th>Khẳng định</th><td>${item.formula.affirmative}</td></tr>
+              <tr><th>Phủ định</th><td>${item.formula.negative}</td></tr>
+              <tr><th>Nghi vấn</th><td>${item.formula.question}</td></tr>
+            </table>
+          `;
+          resultDiv.innerHTML += html;
+        });
+
+        if (filtered.length === 0) {
+          resultDiv.innerHTML = "<p>Không tìm thấy thì phù hợp.</p>";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
